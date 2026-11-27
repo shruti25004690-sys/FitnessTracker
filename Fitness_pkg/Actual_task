@@ -1,0 +1,40 @@
+days = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+
+
+def add_activity(log, day, activity, minutes):
+    if day not in days:
+        raise ValueError("Invalid day! Use Mon, Tue, Wed, Thu, Fri, Sat or Sun.")
+    if not activity.strip():
+        raise ValueError("Activity name cannot be empty!")
+    if minutes <= 0:
+        raise ValueError("Minutes must be greater than zero!")
+    log.append((day, activity.strip(), minutes))
+    return log
+
+
+def weekly_total(log):
+    total = 0
+    per_day = {}
+    for day, activity, minutes in log:
+        total = total + minutes
+        per_day[day] = per_day.get(day, 0) + minutes
+    return total, per_day
+
+
+def average_duration(log):
+    if not log:
+        raise ValueError("No activities logged yet!")
+    total, per_day = weekly_total(log)
+    return total / len(log)
+
+
+def goal_status(log, goal):
+    if goal <= 0:
+        raise ValueError("Goal must be greater than zero!")
+    total, per_day = weekly_total(log)
+    percent = total * 100 / goal
+    if total >= goal:
+        message = "Goal achieved!"
+    else:
+        message = f"Goal not met, {goal - total} more minutes needed"
+    return percent, message
